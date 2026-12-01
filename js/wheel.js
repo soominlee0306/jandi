@@ -95,10 +95,14 @@ export function createWheel({ values, loop = false, label = '', format = String,
     get value() {
       return values[valueIndex(centerIndex())];
     },
-    // Call only after the wheel is attached to the page
+    // Call only after the wheel is attached to the page.
+    // A value that is not on the wheel snaps to the closest one.
     setValue(v) {
       let i = values.indexOf(v);
-      if (i < 0) i = 0;
+      if (i < 0) {
+        i = 0;
+        values.forEach((x, k) => { if (Math.abs(x - v) < Math.abs(values[i] - v)) i = k; });
+      }
       col.scrollTop = (mid * n + i) * ITEM;
       last = i;
       paint();

@@ -16,16 +16,16 @@ const APP_VERSION = '1.0.0';
 const LONG_TIMER_MIN = 240; // A timer running longer than this asks for the real time when the app reopens
 const BACKUP_REMIND_DAYS = 7; // Show a reminder at the top when the last backup is older than this
 
-// Hour wheel: 1, plus primes whose every digit is an odd prime digit (3, 5, 7).
+// Hour wheel: 0 and 1, plus primes whose every digit is an odd prime digit (3, 5, 7).
 // 2 is left out, so 23 is excluded; 47 and 191 are excluded for their 4, 1 and 9.
-// Within 0-23 this gives 1, 3, 5, 7.
+// 0 stays so times under an hour can be entered. Within 0-23 this gives 0, 1, 3, 5, 7.
 const isPrime = (n) => {
   if (n < 2) return false;
   for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
   return true;
 };
 const hasOnlyOddPrimeDigits = (n) => [...String(n)].every((c) => '357'.includes(c));
-const HOURS = [1, ...Array.from({ length: 24 }, (_, i) => i).filter((n) => isPrime(n) && hasOnlyOddPrimeDigits(n))];
+const HOURS = [0, 1, ...Array.from({ length: 24 }, (_, i) => i).filter((n) => isPrime(n) && hasOnlyOddPrimeDigits(n))];
 const MINUTES = Array.from({ length: 60 }, (_, i) => i);
 const WEEK_MON_FIRST = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
